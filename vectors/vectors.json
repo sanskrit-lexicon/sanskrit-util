@@ -271,6 +271,10 @@
   {
    "in": "अऽपि",
    "out": "अऽपि"
+  },
+  {
+   "in": "a ā i ī u ū ṛ ṝ ḷ ḹ e ai o au k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v ś ṣ s h ḻ ṃ ṁ ḥ",
+   "out": "a A i I u U f F x X e E o O k K g G N c C j J Y w W q Q R t T d D n p P b B m y r l v S z s h L M M H"
   }
  ],
  "from_slp1": [
@@ -313,6 +317,10 @@
   {
    "in": "rAjan",
    "out": "rājan"
+  },
+  {
+   "in": "a A i I u U f F x X e E o O k K g G N c C j J Y w W q Q R t T d D n p P b B m y r l v S z s h L M H",
+   "out": "a ā i ī u ū ṛ ṝ ḷ ḹ e ai o au k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v ś ṣ s h ḻ ṃ ḥ"
   }
  ],
  "to_roman": [

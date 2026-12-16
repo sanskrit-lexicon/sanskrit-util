@@ -259,6 +259,17 @@ node   js/test/global.test.mjs        # window.SanskritUtil global build == ESM
 node   js/build-global.mjs --check    # browser global build is not stale
 ```
 
+For the public [Systema-Sanscriticum PHP port](https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Support/IastToSlp1.php), run the same forward vectors from an existing checkout:
+
+```bash
+php tools/check_systema_iast_to_slp1.php ../Systema-Sanscriticum/app/Support/IastToSlp1.php
+```
+
+This is an offline comparison of `toSlp1()` against the `to_slp1` cases in
+`vectors/vectors.json`, including a synthetic spelling of the entire alphabet.
+It does not test Systema's `keyFor()` lookup policy or imply that PHP has a
+reverse converter. Python and JS still run both directions against this file.
+
 `tools/gen_vectors.py` additionally (a) locks the `SLP1_VOWELS/MARKS/CONSONANTS` constants
 set-equal to the independent literals in the SanskritSpellCheck `slp1util.py` donor, (b) locks the
 `LINKID_*` prefix/type/tier constants against the sibling `kosha/scripts/typed_link_lint.py` +

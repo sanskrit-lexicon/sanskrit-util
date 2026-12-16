@@ -56,6 +56,17 @@ DEVA_SLP1_INPUTS = [
 ]
 # SLP1 inputs for from_slp1
 SLP1_INPUTS = ['', 'Siva', 'kfzRa', 'jYAna', 'saMskftam', 'EkSvarya', 'OzaDa', 'aMSa', 'BAva', 'rAjan']
+# Synthetic, spaced alphabets exercise every current mapping without adding
+# lexical data or changing the vector inputs for unrelated algorithms.
+IAST_PARITY_ALPHABET = (
+    'a ā i ī u ū ṛ ṝ ḷ ḹ e ai o au '
+    'k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v ś ṣ s h ḻ ṃ ṁ ḥ'
+)
+SLP1_PARITY_ALPHABET = (
+    'a A i I u U f F x X e E o O '
+    'k K g G N c C j J Y w W q Q R t T d D n p P b B m y r l v S z s h L M H'
+)
+
 # SLP1 inputs for the SLP1-side helpers: accents (/ \ ^ ~), trailing homonym digits, whitespace,
 # avagraha, the Vedic L, case (S=ś), visarga/anusvāra for the compare key.
 SLP1_NORM_INPUTS = [
@@ -188,8 +199,8 @@ GERMAN_META_INPUTS = [
 
 def build():
     v = {}
-    v['to_slp1'] = [{'in': s, 'out': su.to_slp1(s)} for s in STR_INPUTS]
-    v['from_slp1'] = [{'in': s, 'out': su.from_slp1(s)} for s in SLP1_INPUTS]
+    v['to_slp1'] = [{'in': s, 'out': su.to_slp1(s)} for s in [*STR_INPUTS, IAST_PARITY_ALPHABET]]
+    v['from_slp1'] = [{'in': s, 'out': su.from_slp1(s)} for s in [*SLP1_INPUTS, SLP1_PARITY_ALPHABET]]
     v['to_roman'] = [{'in': n, 'out': su.to_roman(n)} for n in NUM_INPUTS]
     v['deva_to_iast'] = [{'in': s, 'out': su.deva_to_iast(s)} for s in STR_INPUTS]
     v['deva_to_slp1'] = [{'in': s, 'out': su.deva_to_slp1(s)} for s in DEVA_SLP1_INPUTS]
