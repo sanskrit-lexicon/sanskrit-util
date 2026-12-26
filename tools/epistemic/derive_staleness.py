@@ -103,6 +103,8 @@ def split_findings(text):
 
 # --- flag ------------------------------------------------------------------
 def flag_for(age_days):
+    if age_days < 0:        # future-dated row (likely typo)
+        return "⚠️"
     if age_days > 183:      # > ~6 months
         return "🔴"
     if age_days >= 91:      # 3-6 months
@@ -170,6 +172,7 @@ def main():
     red = sum(1 for r in rows if r[4] is not None and r[4] > 183)
     yellow = sum(1 for r in rows if r[4] is not None and 91 <= r[4] <= 183)
     green = sum(1 for r in rows if r[4] is not None and 0 <= r[4] < 91)
+    future = sum(1 for r in rows if r[4] is not None and r[4] < 0)
     unknown = sum(1 for r in rows if r[4] is None)
 
     out = []
@@ -205,6 +208,7 @@ def main():
     out.append("")
     out.append(f"**Snapshot ({iso_to_dmy(today)}):** {total} findings — "
                f"🔴 {red} · 🟡 {yellow} · 🟢 {green}"
+               + (f" · ⚠️ {future} future-dated" if future else "")
                + (f" · ⬜ {unknown} undated" if unknown else "") + ".")
     out.append("")
     out.append("> **Discovered** = earliest date in the finding's block · **Last re-verified** = "
@@ -232,7 +236,8 @@ def main():
 
     with open(args.out, "w", encoding="utf-8") as f:
         f.write("\n".join(out))
-    print(f"wrote {args.out}: {total} rows (🔴{red}/🟡{yellow}/🟢{green}/⬜{unknown})")
+    print(f"wrote {args.out}: {total} rows (🔴{red}/🟡{yellow}/🟢{green}"
+          + (f"/⚠️{future}" if future else "") + f"/⬜{unknown})")
 
 
 if __name__ == "__main__":

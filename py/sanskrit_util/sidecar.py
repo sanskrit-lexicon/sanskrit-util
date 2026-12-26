@@ -76,8 +76,9 @@ MADE_BY_VALUES = ("human", "ai", "human+ai", "upstream", "unknown")
 STATUS_VALUES = ("active", "dormant", "retired")
 CONSUMER_KINDS = ("repo", "paper", "surface")
 
-_HANDOFF_RE = re.compile(r"^H\d{3,5}$")
-_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# Anchor with \Z (not $): Python's $ matches before a trailing '\n'.
+_HANDOFF_RE = re.compile(r"^H\d{3,5}\Z")
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
 
 
 class SidecarError(ValueError):

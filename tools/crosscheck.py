@@ -63,9 +63,14 @@ def load_donor():
     src = open(p, encoding='utf-8').read()
     if 'spec_from_file_location(\'_sanskrit_util_shared\'' in src or '_sanskrit_util_shared' in src:
         return 'SHIM'   # the donor file has been turned into the shim → no independent donor here
+    if 'from .sidecar import' in src:
+        return 'VENDOR_NO_PKG'  # synced copy of package __init__.py; cannot exec standalone
     spec = importlib.util.spec_from_file_location('_donor_su', p)
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    try:
+        spec.loader.exec_module(mod)
+    except ImportError:
+        return 'VENDOR_NO_PKG'
     return mod
 
 
@@ -109,6 +114,9 @@ def main():
 
     fails = []
     for fn in STR_FNS + ['to_roman']:
+        if len(py[fn]) != len(js[fn]):
+            fails.append(('len!=', fn, 'output count mismatch', len(py[fn]), len(js[fn])))
+            continue
         for i, (a, b) in enumerate(zip(py[fn], js[fn])):
             if a != b:
                 key = strs[i] if fn != 'to_roman' else nums[i]
@@ -116,8 +124,11 @@ def main():
 
     donor = load_donor()
     donor_note = ''
-    if donor in (None, 'SHIM'):
-        donor_note = 'donor unavailable (file is the shim or missing) — skipped package-vs-donor'
+    if donor in (None, 'SHIM', 'VENDOR_NO_PKG'):
+        if donor == 'VENDOR_NO_PKG':
+            donor_note = 'donor file is a vendored package copy using relative imports — skipped package-vs-donor'
+        else:
+            donor_note = 'donor unavailable (file is the shim or missing) — skipped package-vs-donor'
     else:
         for fn in DONOR_STR_FNS:
             for s in strs:

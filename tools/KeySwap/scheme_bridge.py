@@ -210,19 +210,28 @@ def scheme_to_iast(text: str, scheme: str) -> str:
     if s in ("slp1", "slp"):
         # defer to sanskrit_util
         return _slp1_to_iast(text)
+    if s in ("deva", "devanagari", "devanāgarī", "dn"):
+        return _deva_to_iast(text)
     raise ValueError(f"unknown scheme: {scheme!r}")
 
 
-def _slp1_to_iast(text: str) -> str:
-    root = __file__
+def _load_sanskrit_util():
     from pathlib import Path
 
-    py = Path(root).resolve().parents[1] / "py"
+    py = Path(__file__).resolve().parents[2] / "py"
     if str(py) not in sys.path:
         sys.path.insert(0, str(py))
     import sanskrit_util as su  # type: ignore
 
-    return su.from_slp1(text)
+    return su
+
+
+def _slp1_to_iast(text: str) -> str:
+    return _load_sanskrit_util().from_slp1(text)
+
+
+def _deva_to_iast(text: str) -> str:
+    return _load_sanskrit_util().deva_to_iast(text)
 
 
 def detect_scheme(text: str) -> str:
@@ -236,11 +245,15 @@ def detect_scheme(text: str) -> str:
     # Already has IAST diacritics
     if re.search(r"[āīūṛṝḷḹṅñṭḍṇśṣṃṁḥĀĪŪṚṜḶḸṄÑṬḌṆŚṢṂḤ]", t):
         return "iast"
+    # Decisive ITRANS-only markers MUST be checked before the shared Velthuis dot regex
+    # (both schemes share .n/.m/.h/.t/.d/.s — e.g. 'sa.nskRRitam' is ITRANS, not Velthuis).
+    if re.search(r"~N|RR[iI]|LL[iI]|sh|Sh", t):
+        return "itrans"
     # Velthuis markers
     if re.search(r'\.[a-zA-Z]|"n|"s|~n', t):
         return "velthuis"
-    # ITRANS markers
-    if re.search(r"~N|~n|\.n|\.m|aa|ii|uu|RRi|sh|Sh", t):
+    # Remaining ITRANS markers
+    if re.search(r"~n|\.n|\.m|aa|ii|uu", t):
         return "itrans"
     # HK: capitals used as phonemes (A I U R M H G J T D N S) mixed with lowercase
     if re.search(r"[AIURMGJTDNzSH]", t) and re.search(r"[a-z]", t):
