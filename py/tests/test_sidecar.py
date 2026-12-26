@@ -145,6 +145,22 @@ def test_refuses_bad_handoff():
     assert any("handoff" in p for p in problems_of(good_payload(handoff="6979")))
 
 
+def test_refuses_trailing_newline_in_handoff_and_review_after():
+    # M1: Python $ matched before trailing '\n'; \Z must refuse both.
+    assert any("handoff" in p for p in problems_of(good_payload(handoff="H6979\n")))
+    assert any(
+        "review_after" in p
+        for p in problems_of(
+            good_payload(
+                consumers=[],
+                status="dormant",
+                owner="MG",
+                review_after="2027-01-18\n",
+            )
+        )
+    )
+
+
 def test_refuses_human_gold_without_roundtrip():
     problems = problems_of(good_payload(human_gold=True))
     assert any("roundtrip" in p for p in problems)

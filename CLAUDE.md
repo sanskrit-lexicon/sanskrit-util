@@ -64,7 +64,7 @@ cd js && npm test                     # full JS suite (as CI runs it)
 | Workflow | Trigger | Purpose |
 |---|---|---|
 | `ci.yml` | push to `main`, PR | Installs both ports, runs Python pitfall+vector tests, regenerates `vectors.json` and the browser global build expecting **no diff** (staleness gate), runs JS tests, runs the cross-language adversarial check |
-| `changelog-lint.yml` | push to `main`/`master`, PR | Two guards, copies of the github-spine changelog guard (do not fork): no duplicated entries (`scripts/changelog_duplicate_bullets.py`) and released headings are append-only (`scripts/changelog_released_headings.py`). ⚠️ the duplicate-entry job is **red on `main` since 22-11-2026** (the H8042 bullet sits twice under `[0.12.1]`, a side effect of PRs #93 + #94 both landing branch `h8042-exact-vs-folded-lookup`) — pre-existing on every PR until someone de-duplicates the changelog |
+| `changelog-lint.yml` | push to `main`/`master`, PR | Two guards, copies of the github-spine changelog guard (do not fork): no duplicated entries (`scripts/changelog_duplicate_bullets.py`) and released headings are append-only (`scripts/changelog_released_headings.py`). The H8042 duplicate in `[0.12.1]` was resolved in #97 and CI duplicate-entry guarding hardened in #99 |
 | `dependabot-auto-merge.yml` | Dependabot PRs | Auto-merges non-major dependency bumps once checks pass; majors left open for human review |
 | `f821-gate.yml` | push to `main`/`master`, PR | Undefined-name (F821) ruff gate, ruff 0.16.5 pinned (H7243) |
 

@@ -64,6 +64,20 @@ class TestDetect(unittest.TestCase):
     def test_velthuis(self):
         self.assertEqual(detect_scheme("k.r.s.na"), "velthuis")
 
+    def test_itrans_with_shared_dot_not_velthuis(self):
+        # M2: docstring example shares `.n` with Velthuis but carries decisive `RRi`.
+        self.assertEqual(detect_scheme("sa.nskRRitam"), "itrans")
+        self.assertEqual(
+            scheme_to_iast("sa.nskRRitam", "auto"),
+            scheme_to_iast("sa.nskRRitam", "itrans"),
+        )
+        self.assertEqual(detect_scheme("sha~Nkara"), "itrans")
+
+    def test_scheme_to_iast_accepts_deva(self):
+        self.assertEqual(detect_scheme("धर्म"), "deva")
+        self.assertEqual(scheme_to_iast("धर्म", "deva"), "dharma")
+        self.assertEqual(scheme_to_iast("धर्म", "auto"), "dharma")
+
 
 class TestConvertFrom(unittest.TestCase):
     def test_hk_to_deva(self):

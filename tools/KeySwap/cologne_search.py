@@ -205,10 +205,6 @@ def to_slp1(text: str, scheme: str = "auto") -> tuple[str, str]:
         return su.to_slp1(scheme_to_iast(text, "itrans")), "itrans"
     if s in ("velthuis", "vel", "vh"):
         return su.to_slp1(scheme_to_iast(text, "velthuis")), "velthuis"
-    # Cologne "default" fuzzy input: pass as loose latin → IAST via HK heuristics
-    if s == "default":
-        iast = scheme_to_iast(text, detect_scheme(text))
-        return su.to_slp1(iast), "default"
     raise ValueError(f"unknown scheme: {scheme!r}")
 
 
