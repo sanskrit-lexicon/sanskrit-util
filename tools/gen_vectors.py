@@ -96,29 +96,55 @@ NUM_INPUTS = [[], [1], [1, 2, 3], [4, 9, 10], [11], [0, 1, 10, 99], [5, 5, 6]]
 # an invalid-tail case per prefix, an unknown-prefix case, and the empty/missing-field edges.
 LINKID_ANCHOR_BUILD_INPUTS = [
     {'type': 'gra', 'tail': '3983'}, {'type': 'gra', 'tail': '5833.1'},
+    {'type': 'buhler-lesson', 'tail': 'XV'}, {'type': 'buhler-topic', 'tail': 'I.present-class-i'},
     {'type': 'whitney-root', 'tail': '1'}, {'type': 'whitney-sec', 'tail': '611'},
-    {'type': 'whitney-sec', 'tail': '611-641'}, {'type': 'root', 'tail': 'BU'},
-    {'type': 'sutra', 'tail': '1.1.1'},
-    {'type': 'gra', 'tail': 'abc'}, {'type': 'whitney-root', 'tail': '1-2'},
+    {'type': 'whitney-sec', 'tail': '611-641'},
+    {'type': 'zalizniak-1978-sec', 'tail': '50-52'},
+    {'type': 'zalizniak-1975', 'tail': 'morphological-positions'},
+    {'type': 'zalizniak-2004', 'tail': 'three-grade'},
+    {'type': 'root', 'tail': 'BU'}, {'type': 'sutra', 'tail': '1.1.1'},
+    {'type': 'gra', 'tail': 'abc'}, {'type': 'buhler-lesson', 'tail': '15'},
+    {'type': 'whitney-root', 'tail': '1-2'},
     {'type': 'whitney-root', 'tail': '5\n'},  # M1: trailing newline rejected in both Py and JS
     {'type': 'root', 'tail': ''}, {'type': 'unknown', 'tail': '1'}, {},
 ]
 LINKID_ANCHOR_PARSE_INPUTS = [
-    'gra:3983', 'gra:5833.1', 'whitney-root:1', 'whitney-sec:611', 'whitney-sec:611-641',
-    'root:BU', 'sutra:1.1.1', 'gra:abc', 'whitney-root:5\n', 'unknown:1', 'noColonHere', '',
+    'gra:3983', 'gra:5833.1', 'buhler-lesson:XV', 'buhler-topic:I.present-class-i',
+    'whitney-root:1', 'whitney-sec:611', 'whitney-sec:611-641',
+    'zalizniak-1978-sec:50', 'zalizniak-1975:morphological-positions', 'zalizniak-2004:three-grade',
+    'root:BU', 'sutra:1.1.1', 'gra:abc', 'buhler-lesson:15', 'whitney-root:5\n',
+    'unknown:1', 'noColonHere', '',
 ]
 LINKID_TARGET_BUILD_INPUTS = [
     {'type': 'dcs', 'tail': '588488'},
     {'type': 'vedaweb', 'tail': '1.1.6:668bbf5c1e18769f3d9aafc3'},
     {'type': 'commentary', 'tail': 'gita-tm:2.47'},
     {'type': 'subject', 'tail': 'sanskritgrammar:present-root-class'},
+    {'type': 'whitney-sec', 'tail': '733-750'},
+    {'type': 'zalizniak-1978-sec', 'tail': '31'},
+    {'type': 'zalizniak-1975', 'tail': 'morphological-positions'},
+    {'type': 'zalizniak-2004', 'tail': 'three-grade'},
+    {'type': 'kochergina-lesson', 'tail': 'XV'},
+    {'type': 'knauer-fraza', 'tail': 'Nr.1'},
+    {'type': 'sangram-article', 'tail': 'conjugation-overview'},
+    {'type': 'apte', 'tail': '42'},
+    {'type': 'speyer', 'tail': '42-45'},
+    {'type': 'dhatu', 'tail': 'glava7-ukazatel-zaliznyaka'},
+    {'type': 'talmud', 'tail': 'morphoclass-crosswalk-1975-2014-2026'},
+    {'type': 'frish', 'tail': '1.2.3'},
+    {'type': 'knauer-fraza', 'tail': '1'},
     {'type': 'dcs', 'tail': '588488\n'},  # M1: trailing newline rejected in both Py and JS
     {'type': 'vedaweb', 'tail': '1.1.6:zzz'}, {'type': 'subject', 'tail': 'sanskritgrammar'},
     {'type': 'unknown', 'tail': 'x'}, {},
 ]
 LINKID_TARGET_PARSE_INPUTS = [
     'dcs:588488', 'vedaweb:1.1.6:668bbf5c1e18769f3d9aafc3', 'commentary:gita-tm:2.47',
-    'subject:sanskritgrammar:present-root-class', 'dcs:588488\n', 'vedaweb:1.1.6:zzz', 'unknown:x', 'noColon', '',
+    'subject:sanskritgrammar:present-root-class', 'whitney-sec:733-750',
+    'zalizniak-1978-sec:31', 'zalizniak-1975:morphological-positions', 'zalizniak-2004:three-grade',
+    'kochergina-lesson:XV', 'knauer-fraza:Nr.1', 'sangram-article:conjugation-overview',
+    'apte:42', 'speyer:42', 'dhatu:glava7-ukazatel-zaliznyaka',
+    'talmud:morphoclass-crosswalk-1975-2014-2026', 'frish:1.2.3',
+    'knauer-fraza:1', 'dcs:588488\n', 'vedaweb:1.1.6:zzz', 'unknown:x', 'noColon', '',
 ]
 # linkid — TYPED_LINK_ID_GRAMMAR.md §4 worked examples (translation-witness / thematic /
 # commentary-citation, all valid) plus one invalid variant per validate_link_record check.
@@ -259,21 +285,19 @@ def linkid_donor_regression():
         return m.group(1) if m else ''
 
     anchor_block = _extract_dict_block(lint_src, 'ANCHOR_PATTERNS')
-    for prefix in su.LINKID_ANCHOR_PREFIXES:
-        if ('"' + prefix + '"') not in anchor_block and ("'" + prefix + "'") not in anchor_block:
-            fails.append(('ANCHOR_PATTERNS key', prefix, 'missing from kosha donor'))
+    donor_anchors = tuple(_re.findall(r'^\s*["\']([\w-]+)["\']\s*:', anchor_block, _re.M))
+    if set(donor_anchors) != set(su.LINKID_ANCHOR_PREFIXES):
+        fails.append(('ANCHOR_PATTERNS keys', su.LINKID_ANCHOR_PREFIXES, donor_anchors))
 
     target_block = _extract_dict_block(lint_src, 'TARGET_PATTERNS')
-    for prefix in su.LINKID_TARGET_PREFIXES:
-        if ('"' + prefix + '"') not in target_block and ("'" + prefix + "'") not in target_block:
-            fails.append(('TARGET_PATTERNS key', prefix, 'missing from kosha donor'))
+    donor_targets = tuple(_re.findall(r'^\s*["\']([\w-]+)["\']\s*:', target_block, _re.M))
+    if set(donor_targets) != set(su.LINKID_TARGET_PREFIXES):
+        fails.append(('TARGET_PATTERNS keys', su.LINKID_TARGET_PREFIXES, donor_targets))
 
     map_block = _extract_dict_block(lint_src, 'ANCHOR_TYPE_TO_PREFIX')
-    for anchor_type, prefix in su._LINKID_ANCHOR_TYPE_TO_PREFIX.items():
-        pair = '"%s": "%s"' % (anchor_type, prefix)
-        pair_sq = "'%s': '%s'" % (anchor_type, prefix)
-        if pair not in map_block and pair_sq not in map_block:
-            fails.append(('ANCHOR_TYPE_TO_PREFIX', '%s->%s' % (anchor_type, prefix), 'missing from kosha donor'))
+    donor_map = dict(_re.findall(r'^\s*["\']([\w-]+)["\']\s*:\s*["\']([\w-]+)["\']', map_block, _re.M))
+    if donor_map != su._LINKID_ANCHOR_TYPE_TO_PREFIX:
+        fails.append(('ANCHOR_TYPE_TO_PREFIX', su._LINKID_ANCHOR_TYPE_TO_PREFIX, donor_map))
 
     link_types_m = _re.search(r'TYPE_D_LINK_TYPES\s*=\s*\(([^)]*)\)', core_src)
     if link_types_m:
