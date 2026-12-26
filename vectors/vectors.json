@@ -3008,6 +3008,13 @@
   },
   {
    "in": {
+    "type": "whitney-root",
+    "tail": "5\n"
+   },
+   "out": null
+  },
+  {
+   "in": {
     "type": "root",
     "tail": ""
    },
@@ -3091,6 +3098,14 @@
    }
   },
   {
+   "in": "whitney-root:5\n",
+   "out": {
+    "type": "whitney-root",
+    "tail": "5\n",
+    "valid": false
+   }
+  },
+  {
    "in": "unknown:1",
    "out": null
   },
@@ -3131,6 +3146,13 @@
     "tail": "sanskritgrammar:present-root-class"
    },
    "out": "subject:sanskritgrammar:present-root-class"
+  },
+  {
+   "in": {
+    "type": "dcs",
+    "tail": "588488\n"
+   },
+   "out": null
   },
   {
    "in": {
@@ -3189,6 +3211,14 @@
     "type": "subject",
     "tail": "sanskritgrammar:present-root-class",
     "valid": true
+   }
+  },
+  {
+   "in": "dcs:588488\n",
+   "out": {
+    "type": "dcs",
+    "tail": "588488\n",
+    "valid": false
    }
   },
   {
@@ -3431,6 +3461,23 @@
     "valid": false,
     "errors": [
      "date '2026-01-01' is not DD-MM-YYYY"
+    ]
+   }
+  },
+  {
+   "in": {
+    "anchor_type": "root",
+    "anchor_id": "root:BU",
+    "target_locus": "dcs:1",
+    "link_type": "thematic",
+    "source_dataset": "x",
+    "match_method": "curated",
+    "date": "07-11-2026\n"
+   },
+   "out": {
+    "valid": false,
+    "errors": [
+     "date '07-11-2026\n' is not DD-MM-YYYY"
     ]
    }
   },

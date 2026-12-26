@@ -53,6 +53,12 @@ class TestToSlp1(unittest.TestCase):
         self.assertEqual(slp, "rAma")
         self.assertEqual(sch, "slp1")
 
+    def test_itrans_auto_not_misrouted_to_velthuis(self):
+        slp, sch = to_slp1("sa.nskRRitam", "auto")
+        expected, _ = to_slp1("sa.nskRRitam", "itrans")
+        self.assertEqual(sch, "itrans")
+        self.assertEqual(slp, expected)
+
 
 class TestPrepare(unittest.TestCase):
     def test_urls(self):

@@ -1,14 +1,15 @@
 # sanskrit-util
 
-_Created: 15-06-2026 · Last updated: 11-11-2026_
+_Created: 15-06-2026 · Last updated: 26-12-2026_
 
 One **canonical** implementation of the Sanskrit string helpers that were being re-typed in
 ~20+ Sanskrit-Lexicon / CDSL repos: IAST ⇄ SLP1 ⇄ Devanāgarī transcoding plus the
 normalization keys used for search, indexing and form comparison.
 
-**Current release: v0.12.0** (2026-09-06) — see the
-[GitHub releases](https://github.com/sanskrit-lexicon/sanskrit-util/releases) and
-[`CHANGELOG.md`](https://github.com/sanskrit-lexicon/sanskrit-util/blob/main/CHANGELOG.md).
+**Latest tagged release: v0.12.1** (2026-11-18; package version on `main`: **0.13.0**, untagged) — see the
+[GitHub releases](https://github.com/sanskrit-lexicon/sanskrit-util/releases),
+[`CHANGELOG.md`](https://github.com/sanskrit-lexicon/sanskrit-util/blob/main/CHANGELOG.md), and the
+[5-year roadmap (2027–2031)](https://github.com/sanskrit-lexicon/sanskrit-util/blob/main/docs/ROADMAP_2027_2031.md).
 Python and JS carry the same version (`py/pyproject.toml`, `js/package.json`,
 `__version__`); npm name is `@sanskrit-lexicon/sanskrit-util`.
 
@@ -148,8 +149,7 @@ and [Uprava `DEAD_ENDS.md` #7](https://github.com/gasyoun/Uprava/blob/main/DEAD_
   the virāma between clustered consonants and picks independent-vowel vs mātrā by position), so
   it is the round-trip partner of `deva_to_slp1`: `deva_to_slp1(slp1_to_devanagari(s)) == s` for
   canonical SLP1 (proved on the full alphabet + 1000 real MW headwords). This is also the correct
-  IAST→Devanāgarī path: `slp1_to_devanagari(to_slp1(iast))` (the standalone `iast_to_devanagari`
-  is broken — see above). Candrabindu (`~`→ँ) folds back to anusvāra and avagraha (`'`→ऽ) is
+  IAST→Devanāgarī path: `iast_to_devanagari(iast)` (implemented as `slp1_to_devanagari(to_slp1(iast))`, fixed in H1394). Candrabindu (`~`→ँ) folds back to anusvāra and avagraha (`'`→ऽ) is
   dropped by `deva_to_slp1`, so those two are not round-trip stable (matching `deva_to_slp1`'s
   own behaviour).
 

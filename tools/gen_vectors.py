@@ -100,23 +100,25 @@ LINKID_ANCHOR_BUILD_INPUTS = [
     {'type': 'whitney-sec', 'tail': '611-641'}, {'type': 'root', 'tail': 'BU'},
     {'type': 'sutra', 'tail': '1.1.1'},
     {'type': 'gra', 'tail': 'abc'}, {'type': 'whitney-root', 'tail': '1-2'},
+    {'type': 'whitney-root', 'tail': '5\n'},  # M1: trailing newline rejected in both Py and JS
     {'type': 'root', 'tail': ''}, {'type': 'unknown', 'tail': '1'}, {},
 ]
 LINKID_ANCHOR_PARSE_INPUTS = [
     'gra:3983', 'gra:5833.1', 'whitney-root:1', 'whitney-sec:611', 'whitney-sec:611-641',
-    'root:BU', 'sutra:1.1.1', 'gra:abc', 'unknown:1', 'noColonHere', '',
+    'root:BU', 'sutra:1.1.1', 'gra:abc', 'whitney-root:5\n', 'unknown:1', 'noColonHere', '',
 ]
 LINKID_TARGET_BUILD_INPUTS = [
     {'type': 'dcs', 'tail': '588488'},
     {'type': 'vedaweb', 'tail': '1.1.6:668bbf5c1e18769f3d9aafc3'},
     {'type': 'commentary', 'tail': 'gita-tm:2.47'},
     {'type': 'subject', 'tail': 'sanskritgrammar:present-root-class'},
+    {'type': 'dcs', 'tail': '588488\n'},  # M1: trailing newline rejected in both Py and JS
     {'type': 'vedaweb', 'tail': '1.1.6:zzz'}, {'type': 'subject', 'tail': 'sanskritgrammar'},
     {'type': 'unknown', 'tail': 'x'}, {},
 ]
 LINKID_TARGET_PARSE_INPUTS = [
     'dcs:588488', 'vedaweb:1.1.6:668bbf5c1e18769f3d9aafc3', 'commentary:gita-tm:2.47',
-    'subject:sanskritgrammar:present-root-class', 'vedaweb:1.1.6:zzz', 'unknown:x', 'noColon', '',
+    'subject:sanskritgrammar:present-root-class', 'dcs:588488\n', 'vedaweb:1.1.6:zzz', 'unknown:x', 'noColon', '',
 ]
 # linkid — TYPED_LINK_ID_GRAMMAR.md §4 worked examples (translation-witness / thematic /
 # commentary-citation, all valid) plus one invalid variant per validate_link_record check.
@@ -178,6 +180,10 @@ LINKID_RECORD_INPUTS = [
     {  # date wrong format
         'anchor_type': 'root', 'anchor_id': 'root:BU', 'target_locus': 'dcs:1',
         'link_type': 'thematic', 'source_dataset': 'x', 'match_method': 'curated', 'date': '2026-01-01',
+    },
+    {  # M1: trailing newline on date rejected in both Py and JS
+        'anchor_type': 'root', 'anchor_id': 'root:BU', 'target_locus': 'dcs:1',
+        'link_type': 'thematic', 'source_dataset': 'x', 'match_method': 'curated', 'date': '07-11-2026\n',
     },
     'not-a-record',  # not an object at all
 ]
@@ -298,11 +304,17 @@ def load_donor():
     p = os.path.abspath(p)
     if not os.path.exists(p):
         return None
-    if '_sanskrit_util_shared' in open(p, encoding='utf-8').read():
+    src = open(p, encoding='utf-8').read()
+    if '_sanskrit_util_shared' in src:
         return 'SHIM'   # donor file is now the re-export shim → no independent donor to compare
+    if 'from .sidecar import' in src:
+        return 'VENDOR_NO_PKG'  # synced copy of package __init__.py; cannot exec standalone
     spec = importlib.util.spec_from_file_location('_donor_su', p)
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    try:
+        spec.loader.exec_module(mod)
+    except ImportError:
+        return 'VENDOR_NO_PKG'
     return mod
 
 
@@ -377,7 +389,7 @@ def main():
     vectors = build()
     out = os.path.join(ROOT, 'vectors', 'vectors.json')
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, 'w', encoding='utf-8') as f:
+    with open(out, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(vectors, f, ensure_ascii=False, indent=1)
     total = sum(len(x) for x in vectors.values())
     print(f'wrote {out}: {total} vectors across {len(vectors)} functions')
@@ -424,6 +436,8 @@ def main():
         print('DONOR NOT FOUND (WhitneyRoots/scripts/sanskrit_util.py) — skipped regression')
     elif donor == 'SHIM':
         print('donor is now the re-export shim — regression already locked at extraction; skipped')
+    elif donor == 'VENDOR_NO_PKG':
+        print('donor is a vendored package copy using relative imports — skipped regression')
     else:
         fails = regression(donor)
         if fails:
