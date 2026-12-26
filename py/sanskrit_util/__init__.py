@@ -713,32 +713,62 @@ def classify_german_metalanguage(text):
 # ASCII-only `\w` (Python's `\w` is Unicode-aware by default) — the same
 # cross-language parity trap as _WS_CHARS/\s above; every known target-locus
 # tail (work slugs, index names) is ASCII.
-LINKID_ANCHOR_PREFIXES = ('gra', 'whitney-root', 'whitney-sec', 'root', 'sutra')
-LINKID_TARGET_PREFIXES = ('dcs', 'vedaweb', 'commentary', 'subject')
+LINKID_ANCHOR_PREFIXES = (
+    'gra', 'buhler-lesson', 'buhler-topic', 'whitney-root', 'whitney-sec',
+    'zalizniak-1978-sec', 'zalizniak-1975', 'zalizniak-2004', 'root', 'sutra',
+)
+LINKID_TARGET_PREFIXES = (
+    'dcs', 'vedaweb', 'commentary', 'subject', 'whitney-sec',
+    'zalizniak-1978-sec', 'zalizniak-1975', 'zalizniak-2004',
+    'kochergina-lesson', 'knauer-fraza', 'sangram-article',
+    'apte', 'speyer', 'dhatu', 'talmud', 'frish',
+)
 LINKID_LINK_TYPES = ('translation-witness', 'commentary-citation', 'thematic')
 # tier -> confidence; also the canonical match_method membership list (spec §1).
 LINKID_MATCH_METHODS = ('id-link', 'xref', 'curated', 'exact', 'floor', 'relaxed', 'fuzzy')
 
 _LINKID_ANCHOR_RE = {
     # Anchor with \Z (not $): Python's $ matches before a trailing '\n', whereas JS $ does not.
-    'gra': re.compile(r'^\d+(\.\d+)?\Z'),              # gra:3983, gra:5833.1 (homonym suffix)
-    'whitney-root': re.compile(r'^\d+\Z'),             # whitney-root:1
-    'whitney-sec': re.compile(r'^\d+(-\d+)?\Z'),       # whitney-sec:611[-641]
-    'root': re.compile(r'^[A-Za-z]+\Z'),               # root:BU (SLP1)
-    'sutra': re.compile(r'^\d+\.\d+\.\d+\Z'),          # sutra:1.1.1
+    'gra': re.compile(r'^\d+(\.\d+)?\Z'),                      # gra:3983, gra:5833.1 (homonym suffix)
+    'buhler-lesson': re.compile(r'^[IVXL]+\Z'),                # buhler-lesson:I … XLVIII
+    'buhler-topic': re.compile(r'^[IVXL]+\.[a-z0-9-]+\Z'),     # buhler-topic:I.present-class-i
+    'whitney-root': re.compile(r'^\d+\Z'),                     # whitney-root:1
+    'whitney-sec': re.compile(r'^\d+(-\d+)?\Z'),               # whitney-sec:611[-641]
+    'zalizniak-1978-sec': re.compile(r'^\d+(-\d+)?\Z'),        # zalizniak-1978-sec:50
+    'zalizniak-1975': re.compile(r'^[\w-]+\Z', re.ASCII),      # zalizniak-1975:morphological-positions
+    'zalizniak-2004': re.compile(r'^[\w-]+\Z', re.ASCII),      # zalizniak-2004:three-grade
+    'root': re.compile(r'^[A-Za-z]+\Z'),                       # root:BU (SLP1)
+    'sutra': re.compile(r'^\d+\.\d+\.\d+\Z'),                  # sutra:1.1.1
 }
 _LINKID_TARGET_RE = {
-    'dcs': re.compile(r'^.+\Z'),                                    # dcs:<sent_id>, opaque
-    'vedaweb': re.compile(r'^\d+(\.\d+)*:[0-9a-fA-F]{24}\Z', re.ASCII),  # vedaweb:1.1.6:<ObjectId>
-    'commentary': re.compile(r'^[\w-]+:.+\Z', re.ASCII),            # commentary:<work>:<cite>
-    'subject': re.compile(r'^[\w-]+:[\w.-]+\Z', re.ASCII),          # subject:<index>:<category>
+    'dcs': re.compile(r'^.+\Z'),                                        # dcs:<sent_id>, opaque
+    'vedaweb': re.compile(r'^\d+(\.\d+)*:[0-9a-fA-F]{24}\Z', re.ASCII), # vedaweb:1.1.6:<ObjectId>
+    'commentary': re.compile(r'^[\w-]+:.+\Z', re.ASCII),                # commentary:<work>:<cite>
+    'subject': re.compile(r'^[\w-]+:[\w.-]+\Z', re.ASCII),              # subject:<index>:<category>
+    'whitney-sec': re.compile(r'^\d+(-\d+)?\Z'),                        # whitney-sec:733-750
+    'zalizniak-1978-sec': re.compile(r'^\d+(-\d+)?\Z'),                 # zalizniak-1978-sec:31
+    'zalizniak-1975': re.compile(r'^[\w-]+\Z', re.ASCII),               # zalizniak-1975:<slug>
+    'zalizniak-2004': re.compile(r'^[\w-]+\Z', re.ASCII),               # zalizniak-2004:<slug>
+    'kochergina-lesson': re.compile(r'^[IVXL]+\Z'),                     # kochergina-lesson:XV
+    'knauer-fraza': re.compile(r'^Nr\.\d+\Z'),                          # knauer-fraza:Nr.1
+    'sangram-article': re.compile(r'^[\w-]+\Z', re.ASCII),              # sangram-article:conjugation-overview
+    'apte': re.compile(r'^\d+(-\d+)?\Z'),                               # apte:42
+    'speyer': re.compile(r'^\d+(-\d+)?\Z'),                             # speyer:42
+    'dhatu': re.compile(r'^[\w-]+\Z', re.ASCII),                        # dhatu:glava7-ukazatel-zaliznyaka
+    'talmud': re.compile(r'^[\w-]+\Z', re.ASCII),                       # talmud:morphoclass-crosswalk-1975-2014-2026
+    'frish': re.compile(r'^.+\Z'),                                      # frish:<opaque work-own locus>
 }
 # record-level `anchor_type` -> anchor-id prefix (spec §1 vs §2 naming differs for
 # two rows — id-gra/gra, panini-sutra/sutra); verbatim from typed_link_lint.py.
 _LINKID_ANCHOR_TYPE_TO_PREFIX = {
     'id-gra': 'gra',
+    'buhler-lesson': 'buhler-lesson',
+    'buhler-topic': 'buhler-topic',
     'whitney-root': 'whitney-root',
     'whitney-sec': 'whitney-sec',
+    'zalizniak-1978-sec': 'zalizniak-1978-sec',
+    'zalizniak-1975': 'zalizniak-1975',
+    'zalizniak-2004': 'zalizniak-2004',
     'root': 'root',
     'panini-sutra': 'sutra',
 }

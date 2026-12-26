@@ -2959,6 +2959,20 @@
   },
   {
    "in": {
+    "type": "buhler-lesson",
+    "tail": "XV"
+   },
+   "out": "buhler-lesson:XV"
+  },
+  {
+   "in": {
+    "type": "buhler-topic",
+    "tail": "I.present-class-i"
+   },
+   "out": "buhler-topic:I.present-class-i"
+  },
+  {
+   "in": {
     "type": "whitney-root",
     "tail": "1"
    },
@@ -2980,6 +2994,27 @@
   },
   {
    "in": {
+    "type": "zalizniak-1978-sec",
+    "tail": "50-52"
+   },
+   "out": "zalizniak-1978-sec:50-52"
+  },
+  {
+   "in": {
+    "type": "zalizniak-1975",
+    "tail": "morphological-positions"
+   },
+   "out": "zalizniak-1975:morphological-positions"
+  },
+  {
+   "in": {
+    "type": "zalizniak-2004",
+    "tail": "three-grade"
+   },
+   "out": "zalizniak-2004:three-grade"
+  },
+  {
+   "in": {
     "type": "root",
     "tail": "BU"
    },
@@ -2996,6 +3031,13 @@
    "in": {
     "type": "gra",
     "tail": "abc"
+   },
+   "out": null
+  },
+  {
+   "in": {
+    "type": "buhler-lesson",
+    "tail": "15"
    },
    "out": null
   },
@@ -3050,6 +3092,22 @@
    }
   },
   {
+   "in": "buhler-lesson:XV",
+   "out": {
+    "type": "buhler-lesson",
+    "tail": "XV",
+    "valid": true
+   }
+  },
+  {
+   "in": "buhler-topic:I.present-class-i",
+   "out": {
+    "type": "buhler-topic",
+    "tail": "I.present-class-i",
+    "valid": true
+   }
+  },
+  {
    "in": "whitney-root:1",
    "out": {
     "type": "whitney-root",
@@ -3074,6 +3132,30 @@
    }
   },
   {
+   "in": "zalizniak-1978-sec:50",
+   "out": {
+    "type": "zalizniak-1978-sec",
+    "tail": "50",
+    "valid": true
+   }
+  },
+  {
+   "in": "zalizniak-1975:morphological-positions",
+   "out": {
+    "type": "zalizniak-1975",
+    "tail": "morphological-positions",
+    "valid": true
+   }
+  },
+  {
+   "in": "zalizniak-2004:three-grade",
+   "out": {
+    "type": "zalizniak-2004",
+    "tail": "three-grade",
+    "valid": true
+   }
+  },
+  {
    "in": "root:BU",
    "out": {
     "type": "root",
@@ -3094,6 +3176,14 @@
    "out": {
     "type": "gra",
     "tail": "abc",
+    "valid": false
+   }
+  },
+  {
+   "in": "buhler-lesson:15",
+   "out": {
+    "type": "buhler-lesson",
+    "tail": "15",
     "valid": false
    }
   },
@@ -3146,6 +3236,97 @@
     "tail": "sanskritgrammar:present-root-class"
    },
    "out": "subject:sanskritgrammar:present-root-class"
+  },
+  {
+   "in": {
+    "type": "whitney-sec",
+    "tail": "733-750"
+   },
+   "out": "whitney-sec:733-750"
+  },
+  {
+   "in": {
+    "type": "zalizniak-1978-sec",
+    "tail": "31"
+   },
+   "out": "zalizniak-1978-sec:31"
+  },
+  {
+   "in": {
+    "type": "zalizniak-1975",
+    "tail": "morphological-positions"
+   },
+   "out": "zalizniak-1975:morphological-positions"
+  },
+  {
+   "in": {
+    "type": "zalizniak-2004",
+    "tail": "three-grade"
+   },
+   "out": "zalizniak-2004:three-grade"
+  },
+  {
+   "in": {
+    "type": "kochergina-lesson",
+    "tail": "XV"
+   },
+   "out": "kochergina-lesson:XV"
+  },
+  {
+   "in": {
+    "type": "knauer-fraza",
+    "tail": "Nr.1"
+   },
+   "out": "knauer-fraza:Nr.1"
+  },
+  {
+   "in": {
+    "type": "sangram-article",
+    "tail": "conjugation-overview"
+   },
+   "out": "sangram-article:conjugation-overview"
+  },
+  {
+   "in": {
+    "type": "apte",
+    "tail": "42"
+   },
+   "out": "apte:42"
+  },
+  {
+   "in": {
+    "type": "speyer",
+    "tail": "42-45"
+   },
+   "out": "speyer:42-45"
+  },
+  {
+   "in": {
+    "type": "dhatu",
+    "tail": "glava7-ukazatel-zaliznyaka"
+   },
+   "out": "dhatu:glava7-ukazatel-zaliznyaka"
+  },
+  {
+   "in": {
+    "type": "talmud",
+    "tail": "morphoclass-crosswalk-1975-2014-2026"
+   },
+   "out": "talmud:morphoclass-crosswalk-1975-2014-2026"
+  },
+  {
+   "in": {
+    "type": "frish",
+    "tail": "1.2.3"
+   },
+   "out": "frish:1.2.3"
+  },
+  {
+   "in": {
+    "type": "knauer-fraza",
+    "tail": "1"
+   },
+   "out": null
   },
   {
    "in": {
@@ -3211,6 +3392,110 @@
     "type": "subject",
     "tail": "sanskritgrammar:present-root-class",
     "valid": true
+   }
+  },
+  {
+   "in": "whitney-sec:733-750",
+   "out": {
+    "type": "whitney-sec",
+    "tail": "733-750",
+    "valid": true
+   }
+  },
+  {
+   "in": "zalizniak-1978-sec:31",
+   "out": {
+    "type": "zalizniak-1978-sec",
+    "tail": "31",
+    "valid": true
+   }
+  },
+  {
+   "in": "zalizniak-1975:morphological-positions",
+   "out": {
+    "type": "zalizniak-1975",
+    "tail": "morphological-positions",
+    "valid": true
+   }
+  },
+  {
+   "in": "zalizniak-2004:three-grade",
+   "out": {
+    "type": "zalizniak-2004",
+    "tail": "three-grade",
+    "valid": true
+   }
+  },
+  {
+   "in": "kochergina-lesson:XV",
+   "out": {
+    "type": "kochergina-lesson",
+    "tail": "XV",
+    "valid": true
+   }
+  },
+  {
+   "in": "knauer-fraza:Nr.1",
+   "out": {
+    "type": "knauer-fraza",
+    "tail": "Nr.1",
+    "valid": true
+   }
+  },
+  {
+   "in": "sangram-article:conjugation-overview",
+   "out": {
+    "type": "sangram-article",
+    "tail": "conjugation-overview",
+    "valid": true
+   }
+  },
+  {
+   "in": "apte:42",
+   "out": {
+    "type": "apte",
+    "tail": "42",
+    "valid": true
+   }
+  },
+  {
+   "in": "speyer:42",
+   "out": {
+    "type": "speyer",
+    "tail": "42",
+    "valid": true
+   }
+  },
+  {
+   "in": "dhatu:glava7-ukazatel-zaliznyaka",
+   "out": {
+    "type": "dhatu",
+    "tail": "glava7-ukazatel-zaliznyaka",
+    "valid": true
+   }
+  },
+  {
+   "in": "talmud:morphoclass-crosswalk-1975-2014-2026",
+   "out": {
+    "type": "talmud",
+    "tail": "morphoclass-crosswalk-1975-2014-2026",
+    "valid": true
+   }
+  },
+  {
+   "in": "frish:1.2.3",
+   "out": {
+    "type": "frish",
+    "tail": "1.2.3",
+    "valid": true
+   }
+  },
+  {
+   "in": "knauer-fraza:1",
+   "out": {
+    "type": "knauer-fraza",
+    "tail": "1",
+    "valid": false
    }
   },
   {
